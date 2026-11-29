@@ -1,25 +1,14 @@
-const doors = document.querySelector("#doors");
 const reveal = document.querySelector("dialog");
-const doorButtons = [];
+const doorButtons = document.querySelectorAll("#doors button[data-day]");
 let midnightTimer;
-
-for (const name of ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]) {
-  const label = document.createElement("span");
-  label.className = "weekday";
-  label.textContent = name;
-  doors.append(label);
-}
 
 function updateLabel(button, day) {
   const state = button.disabled ? "locked" : button.classList.contains("seen") ? "open again" : "open door";
   button.setAttribute("aria-label", "December " + day + ", " + state);
 }
 
-for (let day = 1; day <= 31; day++) {
-  const button = document.createElement("button");
-  button.type = "button";
-  button.className = "door";
-  button.textContent = day;
+for (const button of doorButtons) {
+  const day = Number(button.dataset.day);
   const key = "loansharks-coxmas-2026-riddle-opened-" + day;
   try { button.classList.toggle("seen", localStorage.getItem(key) === "1"); } catch {}
   button.addEventListener("click", () => {
@@ -30,16 +19,14 @@ for (let day = 1; day <= 31; day++) {
     updateLabel(button, day);
     try { localStorage.setItem(key, "1"); } catch {}
   });
-  doors.append(button);
-  doorButtons.push(button);
 }
 
 function updateDoors() {
   const now = new Date();
   let openCount = 0;
   let scheduledCount = 0;
-  doorButtons.forEach((button, index) => {
-    const day = index + 1;
+  doorButtons.forEach(button => {
+    const day = Number(button.dataset.day);
     const hasClue = Boolean(RIDDLES[day]?.trim());
     if (hasClue) scheduledCount++;
     button.disabled = !hasClue || now < new Date(2026, 11, day);

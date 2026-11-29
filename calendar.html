@@ -20,7 +20,46 @@
 <h1>Coxmas <span class="wordmark">Advent<sup>(ure)</sup></span> Calendar</h1><p class="intro">Each Chambers of Xeric riddle opens at midnight on its December date in your local time. Pick a green door to give it a go.</p>
 <div aria-hidden="true" class="snowfight"><span class="festive-olm"></span><span class="thrower"></span><span class="missile"></span><span class="gublinch"></span></div>
 <div class="frame">
-<div class="grid" id="doors" aria-label="December doors"></div></div>
+<div class="grid" id="doors" aria-label="December doors">
+  <span class="weekday">Sun</span>
+  <span class="weekday">Mon</span>
+  <span class="weekday">Tue</span>
+  <span class="weekday">Wed</span>
+  <span class="weekday">Thu</span>
+  <span class="weekday">Fri</span>
+  <span class="weekday">Sat</span>
+  <button class="door" type="button" data-day="1" aria-label="December 1, locked" disabled>1</button>
+  <button class="door" type="button" data-day="2" aria-label="December 2, locked" disabled>2</button>
+  <button class="door" type="button" data-day="3" aria-label="December 3, locked" disabled>3</button>
+  <button class="door" type="button" data-day="4" aria-label="December 4, locked" disabled>4</button>
+  <button class="door" type="button" data-day="5" aria-label="December 5, locked" disabled>5</button>
+  <button class="door" type="button" data-day="6" aria-label="December 6, locked" disabled>6</button>
+  <button class="door" type="button" data-day="7" aria-label="December 7, locked" disabled>7</button>
+  <button class="door" type="button" data-day="8" aria-label="December 8, locked" disabled>8</button>
+  <button class="door" type="button" data-day="9" aria-label="December 9, locked" disabled>9</button>
+  <button class="door" type="button" data-day="10" aria-label="December 10, locked" disabled>10</button>
+  <button class="door" type="button" data-day="11" aria-label="December 11, locked" disabled>11</button>
+  <button class="door" type="button" data-day="12" aria-label="December 12, locked" disabled>12</button>
+  <button class="door" type="button" data-day="13" aria-label="December 13, locked" disabled>13</button>
+  <button class="door" type="button" data-day="14" aria-label="December 14, locked" disabled>14</button>
+  <button class="door" type="button" data-day="15" aria-label="December 15, locked" disabled>15</button>
+  <button class="door" type="button" data-day="16" aria-label="December 16, locked" disabled>16</button>
+  <button class="door" type="button" data-day="17" aria-label="December 17, locked" disabled>17</button>
+  <button class="door" type="button" data-day="18" aria-label="December 18, locked" disabled>18</button>
+  <button class="door" type="button" data-day="19" aria-label="December 19, locked" disabled>19</button>
+  <button class="door" type="button" data-day="20" aria-label="December 20, locked" disabled>20</button>
+  <button class="door" type="button" data-day="21" aria-label="December 21, locked" disabled>21</button>
+  <button class="door" type="button" data-day="22" aria-label="December 22, locked" disabled>22</button>
+  <button class="door" type="button" data-day="23" aria-label="December 23, locked" disabled>23</button>
+  <button class="door" type="button" data-day="24" aria-label="December 24, locked" disabled>24</button>
+  <button class="door" type="button" data-day="25" aria-label="December 25, locked" disabled>25</button>
+  <button class="door" type="button" data-day="26" aria-label="December 26, locked" disabled>26</button>
+  <button class="door" type="button" data-day="27" aria-label="December 27, locked" disabled>27</button>
+  <button class="door" type="button" data-day="28" aria-label="December 28, locked" disabled>28</button>
+  <button class="door" type="button" data-day="29" aria-label="December 29, locked" disabled>29</button>
+  <button class="door" type="button" data-day="30" aria-label="December 30, locked" disabled>30</button>
+  <button class="door" type="button" data-day="31" aria-label="December 31, locked" disabled>31</button>
+</div></div>
 <p id="status"></p>
 </main><!-- Custom player model with a fedora, dark clothing, slippers and waxed sled. OSRS sequence 1462, six frames at 80ms. Game art © Jagex. -->
 <div class="sled-run" aria-hidden="true">
@@ -37,7 +76,7 @@
 <audio id="music" preload="auto" loop src="./assets/audio/a-festive-party.mp3">
 </audio>
 <script src="./js/riddles.js"></script>
-<script src="./js/calendar.js"></script>
+<script src="./js/calendar.js?v=2"></script>
 <script src="./js/music.js"></script>
 <script src="./js/snowball.js"></script>
 </body>
