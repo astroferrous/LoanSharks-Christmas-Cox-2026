@@ -10,7 +10,7 @@ LoanSharks Coxmas is a three-page Old School RuneScape site for a Chambers of Xe
 | Tile definitions | [tiles.js](./js/tiles.js) | Board order, names, rules, goals, and front and back image paths. The leaderboard matches sheet headers by tile name. When changing rule wording, update the matching back image if its lettering changes. |
 | Leaderboard | [progress.html](./progress.html), [leaderboard.js](./js/leaderboard.js) | Renders the clan overview and individual boards, handles refresh and cross-tab updates, and preserves shareable player URLs. |
 | Tracker data | [tracker-data.js](./js/tracker-data.js), [tracker-snapshot.js](./js/tracker-snapshot.js) | Fetches the published Google Sheets HTML, validates rows, scores boards, and selects a saved or bundled snapshot. |
-| Calendar | [calendar.html](./calendar.html), [calendar.js](./js/calendar.js), [sealed-riddles.js](./js/sealed-riddles.js) | Renders 31 doors and decrypts each released riddle when opened. Paste published key entries into `RELEASED_DOORS` in the HTML as the event progresses. |
+| Calendar | [calendar.html](./calendar.html), [calendar.js](./js/calendar.js), [riddles.js](./js/riddles.js) | Opens each door on its December 2026 date. Edit the numbered entry in `riddles.js` to change its clue. |
 | Shared presentation | [site.css](./css/site.css), [winter.css](./css/winter.css) | All pages share fonts and tab styling. The board and calendar also share snow, corner decorations, and animated scene styling. Each page has a separate stylesheet for its layout. |
 
 ## Artwork, type, and sound
@@ -31,4 +31,4 @@ The calendar rider uses six frames from OSRS sequence 1462 at 80 ms per frame. [
 
 The visible leaderboard polls once a minute. When a response differs from the displayed board, a second fetch must return matching counts before the page accepts the update. Accepted snapshots go into local storage. Other tabs can adopt a newer snapshot through a storage event. A failed refresh keeps the displayed progress and shows its timestamp.
 
-**Calendar.** The browser reads the first 12 bytes of the selected encrypted payload as the initialization vector and decrypts the remainder with AES-GCM. Local storage remembers which doors that browser has opened. Future release keys stay with the host until their doors are ready.
+**Calendar.** Add the next numbered clue to `js/riddles.js` and publish. Dates without a clue stay disabled. Each scheduled door unlocks at midnight on its assigned date in the visitor’s local time and stays open afterward. The page updates at midnight and when a visitor returns to the tab. Local storage remembers which doors that browser has opened.
