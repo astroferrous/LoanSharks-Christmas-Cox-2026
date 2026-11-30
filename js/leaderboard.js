@@ -35,6 +35,16 @@ function overview(players){
 function detail(p){
   title.textContent=p.name;document.title=p.name+' · Coxmas progress';
   content.append(el('p',p.total+'/9 tiles complete'+(p.total===9?' · Full board!':'')));
+  const wishes = el('section', undefined, 'notice');
+  wishes.append(el('h2', 'Santa Wish List'));
+  if (p.wishList.length) {
+    const list = el('ul');
+    for (const item of p.wishList) list.append(el('li', item));
+    wishes.append(list);
+  } else {
+    wishes.append(el('p', 'No wish list recorded.'));
+  }
+  content.append(wishes);
   if(p.won.length) content.append(el('p','Bingo! '+p.won.join(' · '),'near'));
   if(p.close.size){
     const box=el('div',undefined,'notice');box.append(el('h2',p.won.length?'One tile from another line':'One tile from bingo'));

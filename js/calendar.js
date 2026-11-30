@@ -1,44 +1,51 @@
-const doors = document.querySelector("#doors");
 const reveal = document.querySelector("dialog");
-const limit = Object.keys(RELEASED_DOORS).filter(day => SEALED_RIDDLES[day]).length;
-for (const name of ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"]) {
-  const label = document.createElement("span");
-  label.className = "weekday";
-  label.textContent = name;
-  doors.append(label);
+const doorButtons = document.querySelectorAll("#doors button[data-day]");
+let midnightTimer;
+
+function updateLabel(button, day) {
+  const state = button.disabled ? "locked" : button.classList.contains("seen") ? "open again" : "open door";
+  button.setAttribute("aria-label", "December " + day + ", " + state);
 }
-document.querySelector("#status").textContent = limit ? limit + " of 31 doors unlocked" : "All doors are locked · First reveal December 1";
-for (let day = 1; day <= 31; day++) {
-  const door = document.createElement("button");
-  door.className = "door";
-  door.textContent = day;
-  door.disabled = !RELEASED_DOORS[day];
+
+for (const button of doorButtons) {
+  const day = Number(button.dataset.day);
   const key = "loansharks-coxmas-2026-riddle-opened-" + day;
-  function label(opened) {
-    door.classList.toggle("seen", opened);
-    door.setAttribute("aria-label", "December " + day + (door.disabled ? ", locked" : opened ? ", open again" : ", open door"));
-  }
-  label(false);
-  if (!door.disabled) {
-    try { label(localStorage.getItem(key) === "1"); } catch {}
-    door.addEventListener("click", async () => {
-      document.querySelector("#date").textContent = "December " + day;
-      const message = document.querySelector("#message");
-      try {
-        const decode = value => Uint8Array.from(atob(value), char => char.charCodeAt(0));
-        const sealed = decode(SEALED_RIDDLES[day]);
-        const releaseKey = await crypto.subtle.importKey("raw", decode(RELEASED_DOORS[day]), "AES-GCM", false, ["decrypt"]);
-        const plain = await crypto.subtle.decrypt({name: "AES-GCM", iv: sealed.slice(0, 12)}, releaseKey, sealed.slice(12));
-        message.textContent = new TextDecoder().decode(plain);
-      } catch {
-        message.textContent = "This riddle could not be opened. Refresh the calendar or let Astroferrous know.";
-        if (!reveal.open) reveal.showModal();
-        return;
-      }
-      if (!reveal.open) reveal.showModal();
-      label(true);
-      try { localStorage.setItem(key, "1"); } catch {}
-    });
-  }
-  doors.append(door);
+  try { button.classList.toggle("seen", localStorage.getItem(key) === "1"); } catch {}
+  button.addEventListener("click", () => {
+    document.querySelector("#date").textContent = "December " + day;
+    document.querySelector("#message").textContent = RIDDLES[day];
+    reveal.showModal();
+    button.classList.add("seen");
+    updateLabel(button, day);
+    try { localStorage.setItem(key, "1"); } catch {}
+  });
 }
+
+function updateDoors() {
+  const now = new Date();
+  let openCount = 0;
+  let scheduledCount = 0;
+  doorButtons.forEach(button => {
+    const day = Number(button.dataset.day);
+    const hasClue = Boolean(RIDDLES[day]?.trim());
+    if (hasClue) scheduledCount++;
+    button.disabled = !hasClue || now < new Date(2026, 11, day);
+    if (!button.disabled) openCount++;
+    updateLabel(button, day);
+  });
+  document.querySelector("#status").textContent = openCount
+    ? openCount + " of " + scheduledCount + " riddles available"
+    : "All doors are locked · First reveal December 1";
+
+  clearTimeout(midnightTimer);
+  if (openCount < scheduledCount) {
+    const nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    midnightTimer = setTimeout(updateDoors, nextMidnight - now);
+  }
+}
+
+updateDoors();
+window.addEventListener("pageshow", updateDoors);
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) updateDoors();
+});

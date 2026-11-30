@@ -8,11 +8,41 @@ const lines = [
   ['top-left diagonal',0,4,8],['top-right diagonal',2,4,6]
 ];
 const normalize = value => value.toLowerCase().replace(/[^a-z0-9]/g,'');
+const wishItemNames = {
+  dex: 'Dexterous prayer scroll',
+  arcane: 'Arcane prayer scroll',
+  anchat: 'Ancestral hat',
+  anctop: 'Ancestral robe top',
+  ancbottoms: 'Ancestral robe bottom',
+  dhcb: 'Dragon hunter crossbow',
+  claws: 'Dragon claws',
+  tbow: 'Twisted bow',
+  maul: 'Elder maul',
+  buckler: 'Twisted buckler',
+  dinhs: "Dinh's bulwark",
+  kodai: 'Kodai insignia'
+};
+
 function playersFromRows(rows){
   const headerRow=rows.findIndex(row=>row.some(cell=>normalize(cell)==='tileprogress'));
   if(headerRow<0) throw Error('The published tab is missing the Tile Progress header.');
   const headers=rows[headerRow].map(normalize);
   const nameColumn=headers.indexOf('tileprogress');
+  const wishColumn = headers.indexOf('wishlist');
+  const usernameColumn = headers.indexOf('username');
+  // The signup roster can be sorted independently of Tile Progress.
+  // Compact saved snapshots store both fields on the same player row.
+  const wishLists = new Map();
+  if (wishColumn >= 0) {
+    for (const row of rows.slice(headerRow + 1)) {
+      const username = row[usernameColumn >= 0 ? usernameColumn : nameColumn]?.trim();
+      const picks = row[wishColumn]?.trim();
+      if (username && picks) {
+        const items = picks.split(/[,;\n]/).map(item => item.trim()).filter(Boolean);
+        wishLists.set(username.toLowerCase(), items.map(item => wishItemNames[normalize(item)] ?? item));
+      }
+    }
+  }
   const columns=tiles.map(t=>headers.indexOf(normalize(t.name)));
   if(columns.includes(-1)) throw Error('The published tab is missing a tile column.');
   // The tile rules reuse column H below the blank separator rows.
@@ -28,7 +58,7 @@ function playersFromRows(rows){
       if(!match || +match[2]!==tiles[i].goal || +match[1]>tiles[i].goal) throw Error('Check '+name+'’s '+tiles[i].name+' count in the sheet.');
       return +match[1];
     });
-    return {name,counts,...score(counts)};
+    return {name,counts,wishList:wishLists.get(name.toLowerCase()) || [],...score(counts)};
   });
 }
 function score(counts){
@@ -63,8 +93,7 @@ async function loadRows(){
     const response=await fetch(requestURL,{credentials:'omit',cache:'no-store',signal:controller.signal});
     if(!response.ok) throw Error('Google returned HTTP '+response.status+'.');
     const players=playersFromRows(tableRows(await response.text()));
-    return [['Tile Progress',...tiles.map(t=>t.name)],
-      ...players.map(p=>[p.name,...p.counts.map((count,i)=>count+'/'+tiles[i].goal)])];
+    return snapshotRows(players);
   }finally{clearTimeout(timer);}
 }
 function tableRows(source){
@@ -72,4 +101,15 @@ function tableRows(source){
   template.innerHTML=source;
   return Array.from(template.content.querySelectorAll('table tr'),row=>
     Array.from(row.cells).filter(cell=>cell.tagName==='TD').map(cell=>cell.textContent.trim()));
+}
+
+function snapshotRows(players) {
+  return [
+    ['Tile Progress', ...tiles.map(tile => tile.name), 'Wish list'],
+    ...players.map(player => [
+      player.name,
+      ...player.counts.map((count, i) => count + '/' + tiles[i].goal),
+      player.wishList.join(', ')
+    ])
+  ];
 }
