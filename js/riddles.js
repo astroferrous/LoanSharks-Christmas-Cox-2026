@@ -15,3 +15,20 @@ const RIDDLES = {
   12: "Drawn to worms, I give a moderate 23; what was my name before the cook made a burnt fish of me?",
   13: "Though once a runt, I am now more; though I sound like a goblin, I am more feral, so from which ancestor do I hail?",
 };
+
+// Each day accepts its full answer and the listed alternatives.
+const RIDDLE_ANSWERS = {
+  1: ["Metamorphic dust", "CoX dust"],
+  2: ["Corrupted Scavenger"],
+  3: ["Vanguards", "Vanguard", "Vangs"],
+  4: ["Dark relic"],
+  5: ["Vespula", "Vesp"],
+  6: ["Cavern grubs", "Cavern grub"],
+  7: ["Vasa Nistirio", "Vasa"],
+  8: ["Dexterous prayer scroll", "Dexterous scroll", "Dex scroll"],
+  9: ["Skeletal mystics", "Skeletal mystic", "Mystic", "Mystics"],
+  10: ["Challenge Mode", "Challenge Mode raids", "Challenge Mode raid", "CM", "CMs"],
+  11: ["Kodai insignia"],
+  12: ["Kyren", "Kyren fish", "Raw kyren"],
+  13: ["Scavenger beast", "Scavenger beasts"],
+};

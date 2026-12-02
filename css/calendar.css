@@ -88,3 +88,10 @@ main, .winter-cast { position:relative; z-index:1; }
   .sled-rider img { width:82px; }
 }
 @media(prefers-reduced-motion:reduce) { .sled-run { display:none; } }
+
+#guess-form label { display:block; margin-bottom:4px; color:#ffda80; }
+.guess-row { position:relative; display:flex; gap:6px; }
+#guess { min-width:0; flex:1; width:100%; padding:6px 8px; border:2px inset #a58a5c; background:#1d1913; color:#fff0cf; font:inherit; }
+#guess:focus-visible { outline:2px solid #ffda80; outline-offset:1px; }
+#guess-result { min-height:1.2em; margin:8px 0; font-size:20px; }
+#fireworks { position:absolute; pointer-events:none; left:50%; bottom:50%; width:min(100%,240px); height:auto; transform:translateX(-50%); image-rendering:pixelated; }
