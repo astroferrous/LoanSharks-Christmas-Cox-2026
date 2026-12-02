@@ -6,7 +6,7 @@
 <title>LoanSharks Coxmas Advent(ure) Calendar</title>
 <link rel="stylesheet" href="./css/site.css">
 <link rel="stylesheet" href="./css/winter.css">
-<link rel="stylesheet" href="./css/calendar.css">
+<link rel="stylesheet" href="./css/calendar.css?v=3">
 </head>
 <body>
 <main>
@@ -65,7 +65,17 @@
 <div class="sled-run" aria-hidden="true">
 <div class="sled-rider"><span>LoanSharks Coxmas 2026 woooooo!</span><img alt="" src="./assets/images/sled-rider.webp"><i></i><i></i></div></div>
 <dialog aria-labelledby="date" aria-describedby="message"><h2 id="date"></h2>
-<p id="message"></p><form method="dialog"><button>Close door</button></form>
+<p id="message"></p>
+<form id="guess-form">
+  <label for="guess">Your answer</label>
+  <div class="guess-row">
+    <input id="guess" type="text" autocomplete="off" maxlength="180" required>
+    <button type="submit">Submit</button>
+    <canvas id="fireworks" width="180" height="159" aria-hidden="true"></canvas>
+  </div>
+  <p id="guess-result" role="status"></p>
+</form>
+<form method="dialog"><button>Close door</button></form>
 </dialog>
 <div class="winter-cast" aria-hidden="true">
 <div class="winter-group santa"></div>
@@ -75,8 +85,8 @@
 <!-- A Festive Party, Old School RuneScape. Music by Jagex. Source: https://oldschool.runescape.wiki/w/A_Festive_Party -->
 <audio id="music" preload="auto" loop src="./assets/audio/a-festive-party.mp3">
 </audio>
-<script src="./js/riddles.js"></script>
-<script src="./js/calendar.js?v=2"></script>
+<script src="./js/riddles.js?v=4"></script>
+<script src="./js/calendar.js?v=3"></script>
 <script src="./js/music.js"></script>
 <script src="./js/snowball.js"></script>
 </body>
