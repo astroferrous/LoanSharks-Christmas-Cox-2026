@@ -2,7 +2,7 @@
 // Dates without a clue stay disabled, even after that date passes.
 const RIDDLES = {
   1: "Five disguises share one hanger. I fit in none of the costumes, yet until I arrive the owner can wear none either. The clock can earn you the wardrobe before you even own the hanger. What am I?",
-  2: "The party pays my toll in instalments. I never count them with my hands. When the account is settled, the proof of payment is that I can no longer keep my eyes open. Who took the toll?",
+  2: "The party pays my toll in installments. I never count them with my hands. When the account is settled, the proof of payment is that I can no longer keep my eyes open. Who took the toll?",
   3: "Our healer brings no food, casts no spell, and may be your highest damage dealer. The cure takes effect precisely when that player gets too far ahead. Who benefits?",
   4: "Two equally accomplished pupils come to me, one a farmer and one a fletcher. I have only one lesson in me, yet the farmer could learn more from it. What did they find below the mountain?",
   5: "The fruit goes to my children. The arrows go to the doorway. In a well-run household very few of either ever come my way. Whose household is this?",
