@@ -7,6 +7,19 @@
 <link rel="stylesheet" href="./css/site.css">
 <link rel="stylesheet" href="./css/winter.css">
 <link rel="stylesheet" href="./css/board.css">
+<style>
+.winter-group.anti { position:relative; right:auto; bottom:auto; }
+/* The small parcel occupies x=101..177, y=115..170 in the 230×171 gift sprite. */
+#blue-present {
+  position:absolute; left:62.3%; bottom:0; width:13%; aspect-ratio:77 / 56;
+  background:transparent; pointer-events:auto;
+}
+#anti-santa-speech {
+  position:absolute; bottom:49%; left:25%; transform:translateX(-50%);
+  width:clamp(170px, 21vw, 270px); text-align:center; pointer-events:none;
+  z-index:3;
+}
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -63,9 +76,12 @@
   <p><strong class="amount">100m GP</strong>First player to clear all 9 tiles.</p>
 </aside>
 </div>
-<div class="winter-cast" aria-hidden="true">
+<div class="winter-cast">
 <div class="winter-group santa"></div>
-<div class="winter-group anti"></div></div>
+<div class="winter-group anti">
+  <span id="anti-santa-speech" class="gift-speech" role="status"></span>
+  <button type="button" id="blue-present" aria-label="Open the small blue present"></button>
+</div></div>
 <div id="snowfall" aria-hidden="true"></div>
 <div class="snowbank" aria-hidden="true"></div>
 <!-- Scape Santa, Old School RuneScape. Music by Jagex. Source: https://oldschool.runescape.wiki/w/Scape_Santa -->
@@ -75,5 +91,14 @@
 <script src="./js/board.js"></script>
 <script src="./js/music.js"></script>
 <script src="./js/snowball.js"></script>
+<script>
+const antiSantaSpeech = document.getElementById('anti-santa-speech');
+let speechTimer;
+document.getElementById('blue-present').addEventListener('click', () => {
+  clearTimeout(speechTimer);
+  antiSantaSpeech.textContent = 'You found the hidden present! Message Astro for your prize';
+  speechTimer = setTimeout(() => { antiSantaSpeech.textContent = ''; }, 8000);
+});
+</script>
 </body>
 </html>
