@@ -45,12 +45,10 @@ function playersFromRows(rows){
   }
   const columns=tiles.map(t=>headers.indexOf(normalize(t.name)));
   if(columns.includes(-1)) throw Error('The published tab is missing a tile column.');
-  // The tile rules reuse column H below the blank separator rows.
-  const playersBelowHeader=rows.slice(headerRow+1);
-  const separator=playersBelowHeader.findIndex(row=>!row[nameColumn]?.trim());
-  const playerRows=separator<0 ? playersBelowHeader : playersBelowHeader.slice(0,separator);
-  return playerRows.map(row=>{
-    const name=row[nameColumn].trim();
+  const players = [];
+  for (const row of rows.slice(headerRow + 1)) {
+    const name = row[nameColumn]?.trim();
+    if (!name || name.toLowerCase() === 'total') break;
     const counts=columns.map((column,i)=>{
       const value=(row[column]||'').trim();
       if(!value) return 0;
@@ -58,8 +56,10 @@ function playersFromRows(rows){
       if(!match || +match[2]!==tiles[i].goal || +match[1]>tiles[i].goal) throw Error('Check '+name+'’s '+tiles[i].name+' count in the sheet.');
       return +match[1];
     });
-    return {name,counts,wishList:wishLists.get(name.toLowerCase()) || [],...score(counts)};
-  });
+    players.push({name,counts,wishList:wishLists.get(name.toLowerCase()) || [],...score(counts)});
+    if (name.toLowerCase() === 'xshakey') break;
+  }
+  return players;
 }
 function score(counts){
   const won=[], close=new Map(), winning=new Set();
