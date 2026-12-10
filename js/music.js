@@ -1,5 +1,6 @@
 const music = document.querySelector("#music");
 const musicToggle = document.querySelector("#music-toggle");
+music.volume = 0.3;
 let muted = false;
 try { muted = localStorage.getItem("coxmas-music-muted") === "true"; } catch {}
 music.autoplay = !muted;
