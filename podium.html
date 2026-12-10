@@ -77,10 +77,11 @@ main { width:min(100%, 980px); margin:auto; padding:10px 12px 70px; }
 .podium { margin-top:22px; }
 .podium + .podium { margin-top:46px; }
 .podium h2 {
+  display:flex; align-items:center; justify-content:center;
   margin:0 0 10px; text-align:center; color:#ffe175; font:700 32px/1 "RuneScape",sans-serif;
   text-shadow:2px 2px 0 #000;
 }
-.podium h2::before, .podium h2::after { content:"❄"; color:#cfe3ea; font-size:.6em; margin:0 .5em; vertical-align:middle; }
+.podium h2::before, .podium h2::after { content:"❄"; color:#cfe3ea; font-size:.6em; margin:0 .5em; text-shadow:none; }
 .podium > .sub { text-align:center; margin:-2px auto 12px; max-width:720px; }
 .podium > .sub a { color:#ffca73; text-underline-offset:3px; }
 .label .kc { font:20px/1 "RuneScape",sans-serif; color:#fff0c4; }
@@ -449,15 +450,12 @@ function buildPodium({ id, players }) {
     }
     return { model: await loadModel(DEFAULT_MODEL), fallback: !!pl.profile };
   })).then((results) => {
-    const stand = [];
     results.forEach((r, i) => {
       if (r.status === "fulfilled") place(players[i], r.value.model);
-      if (r.status !== "fulfilled" || r.value.fallback) stand.push(players[i].name);
     });
-    status.textContent = stand.length
-      ? `No RuneProfile model yet for ${stand.join(" and ").replace(/ and (?=.* and )/g, ", ")}: showing the default character.`
-      : "";
-    status.hidden = !stand.length;
+    // The loading note goes once the models are in.
+    status.textContent = "";
+    status.hidden = true;
   });
 
   function resize() {
