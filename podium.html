@@ -234,7 +234,7 @@ const PODIUMS = [
       { rank: 2, profile: "Cleaned Bong", name: "Cleaned Bong" },
       { rank: 3, profile: "IronDiaries", name: "IronDiaries" },
       { rank: 4, profile: "SB Redeemed", name: "SB Redeemed" },
-      { rank: 5, profile: null, name: "To be decided" },
+      { rank: 5, profile: "soft plum", name: "soft plum" },
     ],
   },
   {
@@ -291,12 +291,40 @@ function toBuffer(b64) {
 const gltfLoader = new GLTFLoader();
 const plyLoader = new PLYLoader();
 
+// Some PLY exports carry a stray triangle well below the feet. Left in, it
+// becomes the floor: the player floats and is scaled down. Drop faces that
+// touch a few vertices sitting far below a clear gap.
+function dropStrayBelow(geo) {
+  const index = geo.getIndex();
+  if (!index) return;
+  const pos = geo.getAttribute("position");
+  const ys = Array.from({ length: pos.count }, (_, i) => pos.getY(i)).sort((a, b) => a - b);
+  const height = ys[ys.length - 1] - ys[0];
+  const tail = Math.max(1, Math.floor(ys.length * 0.01));
+  let cut = null;
+  for (let i = 0; i < tail; i++) {
+    if (ys[i + 1] - ys[i] > height * 0.15) cut = ys[i + 1];
+  }
+  if (cut === null) return;
+  const kept = [];
+  for (let f = 0; f < index.count; f += 3) {
+    const tri = [index.getX(f), index.getX(f + 1), index.getX(f + 2)];
+    if (tri.every((v) => pos.getY(v) >= cut)) kept.push(...tri);
+  }
+  geo.setIndex(kept);
+  // Bounding boxes read every vertex, used or not, so lift the strays too.
+  for (let i = 0; i < pos.count; i++) if (pos.getY(i) < cut) pos.setY(i, cut);
+  pos.needsUpdate = true;
+  geo.computeBoundingBox();
+}
+
 // Older RuneProfile models are PLY: game units, z pointing up, vertex colours.
 function plyObject(buffer) {
   // PLYLoader already converts the colours from sRGB.
   const geo = plyLoader.parse(buffer);
   const col = geo.getAttribute("color");
   geo.rotateX(-Math.PI / 2);
+  dropStrayBelow(geo);
   geo.computeVertexNormals();
   const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: !!col, roughness: 0.9 }));
   const group = new THREE.Group();
