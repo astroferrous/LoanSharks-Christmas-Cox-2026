@@ -7,8 +7,18 @@
 [aria-pressed="true"] .card { transform:rotateY(180deg); }
 @media (prefers-reduced-motion:reduce) { .card { transition:none; } }
 
-.site-header { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:12px; padding:12px calc(var(--corner-width) + 16px); }
-.site-header h1 { text-align:left; overflow-wrap:anywhere; }
+/* Title and tagline centred between the holly, with the music button on the right. */
+.site-header { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:12px; padding:14px calc(var(--corner-width) + 16px) 10px; }
+.site-header .brand { text-align:center; }
+.site-header h1 { font-size:40px; text-shadow:2px 2px 0 #000; overflow-wrap:anywhere; }
+.site-header .tagline { margin:6px 0 0; color:#cdbb8e; font-size:18px; }
+.site-header #music-toggle { justify-self:end; }
+@media (max-width:700px) {
+  .site-header { grid-template-columns:minmax(0,1fr); justify-items:center; }
+  .site-header > span[aria-hidden] { display:none; }
+  .site-header #music-toggle { justify-self:center; }
+  .site-header h1 { font-size:32px; }
+}
 
 .snowbank { height:32px; width:200%; left:-50%; right:auto; }
 body { --corner-width:min(115px,calc((100vw - 760px) / 2 - 8px)); }
