@@ -39,7 +39,15 @@ function detail(p){
   wishes.append(el('h2', 'Santa Wish List'));
   if (p.wishList.length) {
     const list = el('ul');
-    for (const item of p.wishList) list.append(el('li', item));
+    for (const item of p.wishList) {
+      const line = el('li');
+      if (item.received) {
+        const done = el('s', item.name, 'received');
+        done.title = 'Received and used for Dear Santa';
+        line.append(done);
+      } else line.textContent = item.name;
+      list.append(line);
+    }
     wishes.append(list);
   } else {
     wishes.append(el('p', 'No wish list recorded.'));

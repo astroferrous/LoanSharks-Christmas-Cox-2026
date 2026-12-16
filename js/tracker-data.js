@@ -23,6 +23,15 @@ const wishItemNames = {
   kodai: 'Kodai insignia'
 };
 
+// Hosts turn a wish list item red on the sheet once it has been received and used for Dear Santa.
+// In the rows (and the saved copy) those items start with this mark.
+const receivedMark = '✓ ';
+const wishItem = text => {
+  const received = text.startsWith(receivedMark.trim());
+  const name = text.replace(/^✓\s*/, '');
+  return {name: wishItemNames[normalize(name)] ?? name, received};
+};
+
 function playersFromRows(rows){
   const headerRow=rows.findIndex(row=>row.some(cell=>normalize(cell)==='tileprogress'));
   if(headerRow<0) throw Error('The published tab is missing the Tile Progress header.');
@@ -39,7 +48,7 @@ function playersFromRows(rows){
       const picks = row[wishColumn]?.trim();
       if (username && picks) {
         const items = picks.split(/[,;\n]/).map(item => item.trim()).filter(Boolean);
-        wishLists.set(username.toLowerCase(), items.map(item => wishItemNames[normalize(item)] ?? item));
+        wishLists.set(username.toLowerCase(), items.map(wishItem));
       }
     }
   }
@@ -99,8 +108,48 @@ async function loadRows(){
 function tableRows(source){
   const template=document.createElement('template');
   template.innerHTML=source;
-  return Array.from(template.content.querySelectorAll('table tr'),row=>
-    Array.from(row.cells).filter(cell=>cell.tagName==='TD').map(cell=>cell.textContent.trim()));
+  const cells=Array.from(template.content.querySelectorAll('table tr'),row=>
+    Array.from(row.cells).filter(cell=>cell.tagName==='TD'));
+  const rows=cells.map(row=>row.map(cell=>cell.textContent.trim()));
+  const headerRow=rows.findIndex(row=>row.some(text=>normalize(text)==='tileprogress'));
+  const wishColumn=headerRow<0 ? -1 : rows[headerRow].findIndex(text=>normalize(text)==='wishlist');
+  if(wishColumn>=0){
+    for(let r=headerRow+1;r<rows.length;r++){
+      if(rows[r][wishColumn]) rows[r][wishColumn]=markReceived(cells[r][wishColumn],source);
+    }
+  }
+  return rows;
+}
+
+// A wish list cell's text, with the mark in front of each item written in red.
+function markReceived(cell,source){
+  let text='', red='';   // red has an R for each red character, so it lines up with text
+  const walk=(node,isRed)=>{
+    if(node.nodeType===Node.TEXT_NODE){
+      text+=node.data; red+=(isRed ? 'R' : '-').repeat(node.data.length);
+      return;
+    }
+    const color=node.style?.color;
+    for(const child of node.childNodes) walk(child,color ? looksRed(color) : isRed);
+  };
+  walk(cell,looksRed(classColor(cell,source)));
+  let at=0;
+  return text.split(/([,;\n])/).map(part=>{
+    const letters=[...part].map((c,i)=>/\w/.test(c) ? red[at+i] : '').join('');
+    at+=part.length;
+    const received=letters && letters.replace(/-/g,'').length>letters.length/2;
+    return received ? ' '+receivedMark+part.trim() : part;
+  }).join('').trim();
+}
+// When a whole cell is one color, Google puts the color in the cell's class instead of on the text.
+function classColor(cell,source){
+  const name=/\bs\d+\b/.exec(cell.className)?.[0];
+  return name ? new RegExp('\\.'+name+'\\{[^}]*?[;{]color:([^;}]+)').exec(source)?.[1] || '' : '';
+}
+function looksRed(color){
+  const hex=/^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(color.trim());
+  const [r,g,b]=hex ? hex.slice(1).map(v=>parseInt(v,16)) : (color.match(/\d+/g) || [0,0,0]).map(Number);
+  return r>=140 && g<=90 && b<=90;
 }
 
 function snapshotRows(players) {
@@ -109,7 +158,7 @@ function snapshotRows(players) {
     ...players.map(player => [
       player.name,
       ...player.counts.map((count, i) => count + '/' + tiles[i].goal),
-      player.wishList.join(', ')
+      player.wishList.map(item => (item.received ? receivedMark : '') + item.name).join(', ')
     ])
   ];
 }
