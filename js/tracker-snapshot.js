@@ -1,5 +1,5 @@
 const bundledSnapshot = {
-  "at": "2026-11-30T00:22:25.201Z",
+  "at": "2026-12-16T04:36:28.582Z",
   "rows": [
     [
       "Tile Progress",
@@ -15,21 +15,47 @@ const bundledSnapshot = {
       "Wish list"
     ],
     [
-      "Astroferrous",
+      "13th step me",
       "0/1",
       "0/3",
       "0/1",
-      "0/1",
+      "1/1",
       "0/2",
       "0/1",
       "0/1",
       "0/1",
       "0/3",
-      "Dexterous prayer scroll, Ancestral hat, Dragon hunter crossbow"
+      "Ancestral hat, Dragon claws, Dexterous prayer scroll"
+    ],
+    [
+      "Astroferrous",
+      "1/1",
+      "3/3",
+      "1/1",
+      "1/1",
+      "0/2",
+      "1/1",
+      "1/1",
+      "0/1",
+      "2/3",
+      "Ancestral hat, Dexterous prayer scroll, Dragon hunter crossbow"
+    ],
+    [
+      "bloodybuddy3",
+      "1/1",
+      "0/3",
+      "0/1",
+      "1/1",
+      "2/2",
+      "1/1",
+      "0/1",
+      "0/1",
+      "2/3",
+      "✓ Dragon claws, Kodai insignia, ✓ Twisted bow"
     ],
     [
       "bound",
-      "0/1",
+      "1/1",
       "0/3",
       "0/1",
       "0/1",
@@ -37,8 +63,8 @@ const bundledSnapshot = {
       "0/1",
       "0/1",
       "0/1",
-      "0/3",
-      "Dexterous prayer scroll, Dragon claws, Twisted bow"
+      "2/3",
+      "Dragon claws, Dexterous prayer scroll, Twisted bow"
     ],
     [
       "Charlevoix",
@@ -50,11 +76,11 @@ const bundledSnapshot = {
       "0/1",
       "0/1",
       "0/1",
-      "0/3",
-      "Ancestral robe top, Elder maul, Dragon hunter crossbow"
+      "2/3",
+      "Ancestral robe top, Dragon hunter crossbow, Elder maul"
     ],
     [
-      "Cleaned Bong",
+      "Cheegz",
       "0/1",
       "0/3",
       "0/1",
@@ -64,7 +90,20 @@ const bundledSnapshot = {
       "0/1",
       "0/1",
       "0/3",
-      "Dexterous prayer scroll, Elder maul, Dragon hunter crossbow"
+      "Ancestral robe top, Arcane prayer scroll, Twisted bow"
+    ],
+    [
+      "Cleaned Bong",
+      "1/1",
+      "0/3",
+      "0/1",
+      "1/1",
+      "1/2",
+      "0/1",
+      "1/1",
+      "1/1",
+      "3/3",
+      "✓ Dexterous prayer scroll, Dragon hunter crossbow, Elder maul"
     ],
     [
       "dickenciderr",
@@ -77,24 +116,24 @@ const bundledSnapshot = {
       "0/1",
       "0/1",
       "0/3",
-      "Twisted bow, Ancestral robe top, Twisted buckler"
+      "Ancestral robe top, Twisted buckler, Twisted bow"
     ],
     [
       "Dirt Leg",
       "0/1",
       "0/3",
       "0/1",
-      "0/1",
+      "1/1",
       "0/2",
       "0/1",
       "0/1",
       "0/1",
-      "0/3",
-      "Arcane prayer scroll, Ancestral hat, Ancestral robe top"
+      "1/3",
+      "Ancestral hat, Ancestral robe top, Arcane prayer scroll"
     ],
     [
       "DLR1",
-      "0/1",
+      "1/1",
       "0/3",
       "0/1",
       "0/1",
@@ -102,8 +141,21 @@ const bundledSnapshot = {
       "0/1",
       "0/1",
       "0/1",
+      "2/3",
+      "Ancestral robe top, Dexterous prayer scroll, Dinh's bulwark"
+    ],
+    [
+      "E milianoo",
+      "1/1",
       "0/3",
-      "Dexterous prayer scroll, Dinh's bulwark, Ancestral robe top"
+      "0/1",
+      "0/1",
+      "0/2",
+      "0/1",
+      "0/1",
+      "1/1",
+      "2/3",
+      "Ancestral robe bottom, Ancestral robe top, Dexterous prayer scroll"
     ],
     [
       "Erkenbrandd",
@@ -115,34 +167,60 @@ const bundledSnapshot = {
       "0/1",
       "0/1",
       "0/1",
-      "0/3",
-      "Ancestral hat, Dragon hunter crossbow, Arcane prayer scroll"
+      "1/3",
+      "Ancestral hat, Arcane prayer scroll, Dragon hunter crossbow"
     ],
     [
       "Fegenerate",
-      "0/1",
+      "1/1",
       "0/3",
       "0/1",
+      "1/1",
+      "1/2",
       "0/1",
+      "0/1",
+      "0/1",
+      "1/3",
+      "✓ Ancestral robe bottom, Ancestral hat, Elder maul"
+    ],
+    [
+      "Finally07",
+      "1/1",
+      "1/3",
+      "0/1",
+      "1/1",
       "0/2",
+      "1/1",
       "0/1",
       "0/1",
-      "0/1",
+      "3/3",
+      "Dexterous prayer scroll, Dinh's bulwark, Elder maul"
+    ],
+    [
+      "FritoLay",
+      "1/1",
       "0/3",
-      "Elder maul, Ancestral hat, Ancestral robe bottom"
+      "0/1",
+      "1/1",
+      "1/2",
+      "1/1",
+      "0/1",
+      "1/1",
+      "3/3",
+      "✓ Arcane prayer scroll, Twisted buckler, Dragon hunter crossbow"
     ],
     [
       "girthy fr",
-      "0/1",
+      "1/1",
       "0/3",
       "0/1",
       "0/1",
-      "0/2",
+      "1/2",
       "0/1",
       "0/1",
-      "0/1",
-      "0/3",
-      "Arcane prayer scroll, Ancestral hat, Elder maul"
+      "1/1",
+      "3/3",
+      "✓ Ancestral hat, Arcane prayer scroll, Elder maul"
     ],
     [
       "GroupKilla22",
@@ -155,10 +233,23 @@ const bundledSnapshot = {
       "0/1",
       "0/1",
       "0/3",
-      "Twisted bow, Ancestral robe bottom, Arcane prayer scroll"
+      "Ancestral robe bottom, Arcane prayer scroll, Twisted bow"
     ],
     [
       "IronDiaries",
+      "1/1",
+      "2/3",
+      "0/1",
+      "1/1",
+      "1/2",
+      "1/1",
+      "1/1",
+      "1/1",
+      "3/3",
+      "Ancestral hat, ✓ Twisted buckler, Twisted bow"
+    ],
+    [
+      "Ironed Pizza",
       "0/1",
       "0/3",
       "0/1",
@@ -167,8 +258,8 @@ const bundledSnapshot = {
       "0/1",
       "0/1",
       "0/1",
-      "0/3",
-      "Twisted bow, Twisted buckler, Ancestral hat"
+      "1/3",
+      "Ancestral hat, Arcane prayer scroll, Twisted bow"
     ],
     [
       "ki wii",
@@ -185,34 +276,60 @@ const bundledSnapshot = {
     ],
     [
       "Mistical",
+      "1/1",
+      "1/3",
       "0/1",
-      "0/3",
-      "0/1",
-      "0/1",
-      "0/2",
+      "1/1",
+      "1/2",
       "0/1",
       "0/1",
       "0/1",
-      "0/3",
-      "Dexterous prayer scroll, Ancestral robe top, Dragon hunter crossbow"
+      "3/3",
+      "✓ Ancestral robe top, Dexterous prayer scroll, Dragon hunter crossbow"
     ],
     [
       "Natty Proc",
-      "0/1",
-      "0/3",
-      "0/1",
-      "0/1",
-      "0/2",
+      "1/1",
+      "1/3",
       "0/1",
       "0/1",
+      "1/2",
       "0/1",
-      "0/3",
-      "Arcane prayer scroll, Twisted buckler, Ancestral robe bottom"
+      "0/1",
+      "0/1",
+      "3/3",
+      "✓ Ancestral robe bottom, Arcane prayer scroll, Twisted buckler"
     ],
     [
-      "provosoak",
+      "Opiates",
+      "1/1",
+      "1/3",
+      "0/1",
+      "0/1",
+      "1/2",
+      "1/1",
+      "0/1",
+      "1/1",
+      "3/3",
+      "Ancestral robe bottom, Dragon claws, ✓ Dexterous prayer scroll"
+    ],
+    [
+      "Pgc73",
       "0/1",
       "0/3",
+      "0/1",
+      "0/1",
+      "0/2",
+      "0/1",
+      "1/1",
+      "0/1",
+      "0/3",
+      "Ancestral hat, Twisted buckler, Dexterous prayer scroll"
+    ],
+    [
+      "Provo Soak",
+      "1/1",
+      "1/3",
       "0/1",
       "0/1",
       "0/2",
@@ -220,10 +337,23 @@ const bundledSnapshot = {
       "0/1",
       "0/1",
       "0/3",
-      "Dexterous prayer scroll, Ancestral robe top, Twisted bow"
+      "Ancestral robe top, Dexterous prayer scroll, Twisted bow"
     ],
     [
       "SB Redeemed",
+      "1/1",
+      "3/3",
+      "1/1",
+      "1/1",
+      "1/2",
+      "0/1",
+      "0/1",
+      "1/1",
+      "2/3",
+      "✓ Dexterous prayer scroll, Elder maul, Twisted bow"
+    ],
+    [
+      "Smoke nScape",
       "0/1",
       "0/3",
       "0/1",
@@ -233,23 +363,23 @@ const bundledSnapshot = {
       "0/1",
       "0/1",
       "0/3",
-      "Twisted bow, Elder maul, Dexterous prayer scroll"
+      "Ancestral robe bottom, Ancestral robe top, Dinh's bulwark"
     ],
     [
       "soft plum",
-      "0/1",
+      "1/1",
       "0/3",
       "0/1",
-      "0/1",
+      "1/1",
       "0/2",
-      "0/1",
-      "0/1",
-      "0/1",
-      "0/3",
-      "Ancestral hat, Ancestral robe bottom, Dexterous prayer scroll"
+      "1/1",
+      "1/1",
+      "1/1",
+      "3/3",
+      "Ancestral robe bottom, Ancestral hat, Dexterous prayer scroll"
     ],
     [
-      "ur in my ass",
+      "Step Savage",
       "0/1",
       "0/3",
       "0/1",
@@ -259,7 +389,46 @@ const bundledSnapshot = {
       "0/1",
       "0/1",
       "0/3",
-      "Dexterous prayer scroll, Dragon claws, Ancestral robe bottom"
+      "Ancestral robe top, Dragon claws, Dexterous prayer scroll"
+    ],
+    [
+      "Swag Forreal",
+      "0/1",
+      "0/3",
+      "0/1",
+      "0/1",
+      "0/2",
+      "0/1",
+      "0/1",
+      "0/1",
+      "0/3",
+      "Ancestral robe top, Dexterous prayer scroll, Twisted bow"
+    ],
+    [
+      "Tyrantz",
+      "0/1",
+      "0/3",
+      "0/1",
+      "0/1",
+      "0/2",
+      "0/1",
+      "0/1",
+      "0/1",
+      "0/3",
+      "Dragon claws, Dexterous prayer scroll, Dragon hunter crossbow"
+    ],
+    [
+      "Van Grov",
+      "0/1",
+      "0/3",
+      "0/1",
+      "1/1",
+      "0/2",
+      "0/1",
+      "0/1",
+      "0/1",
+      "0/3",
+      "Arcane prayer scroll, Kodai insignia, Twisted bow"
     ],
     [
       "x a1r r1ck x",
@@ -272,20 +441,20 @@ const bundledSnapshot = {
       "0/1",
       "0/1",
       "0/3",
-      "Arcane prayer scroll, Twisted buckler, Ancestral robe bottom"
+      "Ancestral robe bottom, Arcane prayer scroll, Twisted buckler"
     ],
     [
       "xShakey",
-      "0/1",
+      "1/1",
       "0/3",
       "0/1",
+      "1/1",
+      "1/2",
+      "1/1",
       "0/1",
-      "0/2",
-      "0/1",
-      "0/1",
-      "0/1",
-      "0/3",
-      "Dexterous prayer scroll, Twisted bow, Ancestral robe top"
+      "1/1",
+      "3/3",
+      "Ancestral robe top, ✓ Dexterous prayer scroll, Twisted bow"
     ]
   ]
 };

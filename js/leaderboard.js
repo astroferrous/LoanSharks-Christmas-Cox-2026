@@ -95,13 +95,7 @@ async function refresh(){
   try{
     const started=new Date().toISOString();
     const previous=displayed || cachedSnapshot();
-    const rows=await loadRows();
-    if(JSON.stringify(rows)!==JSON.stringify(previous.rows)){
-      const confirmation=await loadRows();
-      if(JSON.stringify(rows)!==JSON.stringify(confirmation)){
-        throw Error('Google returned two different boards. Waiting for a consistent update.');
-      }
-    }
+    const rows=await loadAgreedRows(previous.rows);
     const saved=cachedSnapshot();
     const next=Date.parse(saved.at)>Date.parse(started) ? saved : {at:started,rows};
     displaySnapshot(next);

@@ -105,6 +105,18 @@ async function loadRows(){
     return snapshotRows(players);
   }finally{clearTimeout(timer);}
 }
+// For a few minutes after an edit, Google can serve old and new copies of the sheet at the same time.
+// A changed board is only used once two reads agree on it, with a third read to settle a disagreement.
+async function loadAgreedRows(previousRows){
+  const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+  const first=await loadRows();
+  if(same(first,previousRows)) return first;
+  const second=await loadRows();
+  if(same(first,second)) return first;
+  const third=await loadRows();
+  if(same(third,first) || same(third,second)) return third;
+  throw Error('Google returned three different boards. Waiting for a consistent update.');
+}
 function tableRows(source){
   const template=document.createElement('template');
   template.innerHTML=source;
